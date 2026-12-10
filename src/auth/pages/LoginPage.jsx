@@ -10,8 +10,9 @@ export const LoginPage = () => {
     const onLogin = () => { 
         //Establece el Usuario 
         login ('Nicolas Muccaco');
-        // Despues navega
-        navigate ('/', { 
+        // Despues navega a la ultima ruta visitada
+        const lastPath = localStorage.getItem('lastPath') || '/';
+        navigate (lastPath, { 
         replace: true
         }) 
     } 
