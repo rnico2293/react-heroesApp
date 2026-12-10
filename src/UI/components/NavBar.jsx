@@ -5,7 +5,7 @@ import { AuthContext } from '../../auth/context/AuthContext';
 export const Navbar = () => {
 
     const navigate = useNavigate ();
-    const {logout} = useContext(AuthContext);
+    const { user, logout } = useContext(AuthContext);
 
     const onLogOut = () => {
 
@@ -14,9 +14,9 @@ export const Navbar = () => {
         navigate ( '/login', { 
             replace: true
         });    
-    } 
+    }
 
-    const { user } = useContext(AuthContext);
+    const linkClass = ({ isActive }) => `nav-item nav-link ${ isActive ? 'active' : '' }`;
 
     return (
         <nav className="navbar navbar-expand-sm navbar-dark bg-dark px-3">
@@ -24,35 +24,29 @@ export const Navbar = () => {
             <Link 
                 className="navbar-brand" 
                 to="/">
-                Asociaciones
+                HeroesApp
             </Link>
 
             <div className="navbar-collapse">
                 <div className="navbar-nav">
 
-                    <NavLink 
-                        className={ ({IsActive })=>` nav-item nav-link ${ IsActive ? 'active' : ' ' } ` }
-                        to="/marvel">
+                    <NavLink className={ linkClass } to="/marvel">
                         Marvel
                     </NavLink>
 
-                    <NavLink 
-                        className={ ({IsActive })=>` nav-item nav-link ${ IsActive ? 'active' : ' ' } ` }
-                        to="/dc">
+                    <NavLink className={ linkClass } to="/dc">
                         DC
                     </NavLink>
 
-                    <NavLink 
-                        className={ ({IsActive })=>` nav-item nav-link ${ IsActive ? 'active' : ' ' } ` }
-                        to="/search">
+                    <NavLink className={ linkClass } to="/search">
                         Search
                     </NavLink>
                 </div>
             </div>
 
             <div className="navbar-collapse collapse w-100 order-3 dual-collapse2 justify-content-end">
-                <ul className="navbar-nav ml-auto">
-                   { user && <span className="nv-item nav-link text-primary"> { user.name } </span> }
+                <ul className="navbar-nav ms-auto">
+                   { user && <span className="nav-item nav-link text-primary"> { user.name } </span> }
                     <button className="nav-item nav-link btn" 
                             onClick = { onLogOut }>
                         Logout

@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# HeroesApp
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A single-page application built with React to browse and search Marvel and DC heroes. It was built as practice for routing, authentication flows and global state in React.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Login and logout** with a mock user, persisted in `localStorage`
+- **Protected routes**: only a logged-in user can see the heroes pages, and the login page redirects away once logged in
+- **Hero lists by publisher** (Marvel / DC)
+- **Hero detail page** with a dynamic route (`/hero/:id`)
+- **Search by name**, with the search kept in the URL query string (`/search?q=bat`), so results can be shared or bookmarked
 
-### `npm start`
+## Tech stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Area | Technology |
+|---|---|
+| UI | React 18, Bootstrap 5 |
+| Routing | React Router 6 (nested routes, `Navigate`, `useParams`, `useLocation`) |
+| State | Context API + `useReducer` |
+| Other | Custom hook `useForm`, `query-string` |
+| Tooling | Create React App |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project structure
 
-### `npm test`
+```
+src/
+├── auth/        # AuthContext, AuthProvider, reducer and login page
+├── heroes/      # Pages, components, helpers and the heroes' data
+├── hooks/       # Reusable hooks (useForm)
+├── router/      # AppRouter, PrivateRoute and PublicRoute
+└── UI/          # Shared components (Navbar)
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+Requirements: Node.js 18 or later.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/rnico2293/react-heroesApp.git
+cd react-heroesApp
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The app opens at http://localhost:3000. Click **Login** to enter with the demo user.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Scripts
 
-### `npm run eject`
+| Command | Description |
+|---|---|
+| `npm start` | Runs the app in development mode |
+| `npm run build` | Builds the app for production into `build/` |
+| `npm test` | Runs the tests |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Author
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Nicolás Rodríguez** · [LinkedIn](https://www.linkedin.com/in/nicolas-rodriguez-buonomo/) · [GitHub](https://github.com/rnico2293)

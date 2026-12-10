@@ -25,7 +25,7 @@ export const HeroPage = () => {
     return (
         <div className="row mt-5">
             <div className="col-4">
-                <img src={ heroImgUrl } alt="superhero" className="img-thumbnail"/>
+                <img src={ heroImgUrl } alt={ hero.superhero } className="img-thumbnail"/>
             </div>
 
             <div className="col-8">
@@ -35,8 +35,6 @@ export const HeroPage = () => {
                     <li className="list-group-item">Alter ego : {hero.alter_ego}</li>
                     <li className="list-group-item">First appearance : {hero.first_appearance}</li>
                 </ul>
-                
-                <img src="../ " alt=""/>
 
                 <h5 className="mt-3">Characters</h5>
                 <p> { hero.characters }</p>
