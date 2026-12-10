@@ -4,11 +4,9 @@ A single-page application built with React to browse and search Marvel and DC he
 
 ## Live demo
 
-<!-- TODO: replace with the real Vercel URL -->
-https://YOUR-PROJECT.vercel.app
+https://library-of-heroes-app.vercel.app
 
-<!-- TODO: add the image at docs/screenshot.png -->
-![HeroesApp screenshot](docs/screenshot.png)
+![HeroesApp screenshot](docs/screenshotDcPage.png)
 
 ## Features
 
